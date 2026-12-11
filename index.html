@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Aether Nexus: Shattered Skies</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:none}
+html,body{margin:0;height:100%;background:#070b1f;color:#e0f2fe;font:600 15px "Trebuchet MS",system-ui,sans-serif;overflow:hidden}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+canvas{width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;background:#0a0f2c}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(7,11,31,.9);padding:14px;overflow:auto;touch-action:pan-y;text-align:center}
+h1{margin:0;font:italic 900 clamp(30px,7vw,60px)/1 "Arial Black",Impact,sans-serif;background:linear-gradient(90deg,#38BDF8,#C084FC,#F43F5E);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 small{display:block;font-size:.4em;letter-spacing:.3em;margin-top:6px}
+#chars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(720px,100%)}
+@media(max-width:560px){#chars{grid-template-columns:repeat(2,1fr)}}
+.card{border:2px solid var(--c);padding:10px 6px;background:rgba(255,255,255,.04);transform:skewX(-6deg);cursor:pointer;color:#fff;font:inherit}
+.card b{display:block;font:italic 900 18px "Arial Black",sans-serif;color:var(--c)}
+.card span{font-size:12px;opacity:.75}
+.card.on{background:rgba(255,255,255,.16);box-shadow:0 0 18px var(--c)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn,input{font:800 16px "Trebuchet MS",sans-serif;padding:12px 20px;border:2px solid #e0f2fe;background:#0f172a;color:#fff;transform:skewX(-6deg)}
+.btn{cursor:pointer}.btn:hover,.btn:focus-visible{background:#e0f2fe;color:#0f172a;outline:0}
+input{width:110px;text-align:center;letter-spacing:.3em;text-transform:uppercase;user-select:text;touch-action:auto}
+#msg{min-height:1.3em;margin:0;color:#fde68a}.hint{margin:0;font-size:12px;opacity:.65;max-width:620px}
+#tc{position:fixed;left:0;right:0;bottom:0;height:180px;display:none;pointer-events:none}
+@media(pointer:coarse){#tc{display:block}}
+#tc b{position:absolute;pointer-events:auto;display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:rgba(15,23,42,.5);border:2px solid rgba(255,255,255,.4);font:800 14px sans-serif;color:#fff}
+#tc b:active{background:rgba(56,189,248,.5)}
+#tc [data-k=x]{border-color:#fbbf24;color:#fbbf24}
+</style></head><body>
+<div id="wrap"><canvas id="c"></canvas></div>
+<div id="tc">
+ <b data-k="l" style="left:14px;bottom:18px">◀</b><b data-k="r" style="left:92px;bottom:18px">▶</b>
+ <b data-k="u" style="left:14px;bottom:94px">Jump</b><b data-k="dn" style="left:92px;bottom:94px">Drop</b>
+ <b data-k="a" style="right:14px;bottom:18px">Atk</b><b data-k="s" style="right:92px;bottom:18px">Skill</b>
+ <b data-k="d" style="right:14px;bottom:94px">Dash</b><b data-k="x" style="right:92px;bottom:94px">Ult</b>
+</div>
+<div id="menu">
+ <h1>AETHER NEXUS<small>Shattered Skies</small></h1>
+ <div id="chars"></div>
+ <div class="row"><button class="btn" id="bot">Practice vs bot</button><button class="btn" id="mk">Create room</button></div>
+ <div class="row"><input id="code" maxlength="4" placeholder="CODE" autocomplete="off"><button class="btn" id="jn">Join room</button></div>
+ <p id="msg"></p>
+ <p class="hint">Keys: A/D move · W or Space jump (twice for double jump) · S drop through · J attack · K skill · L air dash · U ultimate when the gauge is full. First to 3 KOs wins. On phones, play in landscape.</p>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="game.js"></script>
+</body></html>
