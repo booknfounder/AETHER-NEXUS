@@ -1,7 +1,8 @@
 const path = require('path'), http = require('http');
 const express = require('express'), { Server } = require('socket.io');
 const app = express();
-app.use(express.static(path.join(__dirname, 'public')));
+app.get('/', (q, r) => r.sendFile(path.join(__dirname, 'index.html')));
+app.get('/game.js', (q, r) => r.sendFile(path.join(__dirname, 'game.js')));
 const srv = http.createServer(app), io = new Server(srv);
 const rooms = {}; // CODE -> [{id, ch}]
 const L = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
